@@ -1,0 +1,973 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JDM LIVE — Your JDM Culture Hub</title>
+
+    <!-- Google Fonts: Cormorant Garamond (display) + DM Sans (body) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+
+    <style>
+        /* ── Reset & Base ─────────────────────────────────────── */
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            --black:   #0f0f0f;
+            --white:   #fafaf8;
+            --gray-100:#f2f1ee;
+            --gray-200:#e4e3df;
+            --gray-400:#b0aea8;
+            --gray-600:#6e6c68;
+            --accent:  #1a3a5c;   /* deep navy — Volvo blue */
+            --accent-lt:#e8edf2;
+            --serif:   'Cormorant Garamond', Georgia, serif;
+            --sans:    'DM Sans', sans-serif;
+            --max:     1200px;
+            --transition: 0.25s ease;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        /* Offset anchor scroll so sticky header doesn't cover the section */
+        section[id], footer[id] {
+            scroll-margin-top: 72px;
+        }
+
+        body {
+            background: var(--white);
+            color: var(--black);
+            font-family: var(--sans);
+            font-size: 15px;
+            line-height: 1.7;
+            font-weight: 300;
+        }
+
+        a { color: inherit; text-decoration: none; }
+        ul { list-style: none; }
+        img { display: block; width: 100%; height: 100%; object-fit: cover; }
+        time { font-size: 0.75rem; color: var(--gray-600); letter-spacing: 0.04em; }
+
+        /* ── Utility ──────────────────────────────────────────── */
+        .container { max-width: var(--max); margin: 0 auto; padding: 0 40px; }
+        .tag {
+            display: inline-block;
+            font-family: var(--sans);
+            font-size: 0.68rem;
+            font-weight: 500;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--accent);
+            background: var(--accent-lt);
+            padding: 3px 10px;
+            border-radius: 2px;
+        }
+
+        /* ── Animations ───────────────────────────────────────── */
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(18px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+        .fade-up { animation: fadeUp 0.7s ease both; }
+        .delay-1 { animation-delay: 0.1s; }
+        .delay-2 { animation-delay: 0.22s; }
+        .delay-3 { animation-delay: 0.34s; }
+        .delay-4 { animation-delay: 0.46s; }
+
+        /* ══════════════════════════════════════════════════════
+           HEADER / NAV
+        ══════════════════════════════════════════════════════ */
+        /* Main site header */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(250, 250, 248, 0.92);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--gray-200);
+        }
+
+        /* Main navigation */
+        nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 64px;
+            max-width: var(--max);
+            margin: 0 auto;
+            padding: 0 40px;
+        }
+
+        .nav-logo {
+            font-family: var(--serif);
+            font-size: 1.5rem;
+            font-weight: 600;
+            letter-spacing: -0.01em;
+            color: var(--black);
+        }
+        .nav-logo span { color: var(--accent); }
+
+        .nav-links {
+            display: flex;
+            gap: 36px;
+        }
+        .nav-links li a {
+            font-size: 0.8rem;
+            font-weight: 400;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--gray-600);
+            transition: color var(--transition);
+        }
+        .nav-links li a:hover,
+        .nav-links li a.active { color: var(--black); }
+
+        .nav-search {
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 6px;
+            color: var(--gray-600);
+            transition: color var(--transition);
+        }
+        .nav-search:hover { color: var(--black); }
+        .nav-search svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 1.8; }
+
+        /* ══════════════════════════════════════════════════════
+           MAIN CONTENT WRAPPER
+        ══════════════════════════════════════════════════════ */
+        /* Main content area */
+        main {
+            max-width: var(--max);
+            margin: 0 auto;
+            padding: 0 40px;
+        }
+
+        /* ══════════════════════════════════════════════════════
+           HERO SECTION
+        ══════════════════════════════════════════════════════ */
+        /* Featured hero section */
+        .hero {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0;
+            min-height: 520px;
+            border-bottom: 1px solid var(--gray-200);
+            margin-bottom: 64px;
+        }
+
+        .hero-image {
+            position: relative;
+            overflow: hidden;
+            background: var(--gray-100);
+            min-height: 380px;
+        }
+
+        /* Placeholder gradient for hero image */
+        .hero-image::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, #c9d6e3 0%, #a8bcc9 40%, #7a9bb0 100%);
+        }
+
+        /* Decorative geometric overlay */
+        .hero-image::after {
+            content: '';
+            position: absolute;
+            bottom: -40px;
+            right: -40px;
+            width: 200px;
+            height: 200px;
+            border: 1px solid rgba(255,255,255,0.3);
+            border-radius: 50%;
+        }
+
+        .hero-image img {
+            position: absolute;
+            inset: 0;
+            object-fit: cover;
+        }
+
+        .hero-content {
+            padding: 56px 56px 56px 48px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            background: var(--white);
+        }
+
+        .hero-content .tag { margin-bottom: 20px; }
+
+        /* Hero heading — uses serif display font */
+        .hero-content h1 {
+            font-family: var(--serif);
+            font-size: 2.8rem;
+            font-weight: 300;
+            line-height: 1.2;
+            letter-spacing: -0.02em;
+            color: var(--black);
+            margin-bottom: 18px;
+        }
+
+        .hero-content h1 em {
+            font-style: italic;
+            color: var(--accent);
+        }
+
+        .hero-content p {
+            font-size: 0.95rem;
+            color: var(--gray-600);
+            line-height: 1.75;
+            margin-bottom: 28px;
+            max-width: 380px;
+        }
+
+        /* Hero metadata row */
+        .hero-meta {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            border-top: 1px solid var(--gray-200);
+            padding-top: 20px;
+        }
+
+        .avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: var(--gray-200);
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+
+        .avatar-initials {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: var(--accent);
+            color: var(--white);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.7rem;
+            font-weight: 500;
+            letter-spacing: 0.05em;
+            flex-shrink: 0;
+        }
+
+        .hero-meta-text span {
+            display: block;
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: var(--black);
+        }
+
+        .read-more {
+            margin-left: auto;
+            font-size: 0.75rem;
+            font-weight: 500;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--accent);
+            border-bottom: 1px solid var(--accent);
+            padding-bottom: 1px;
+            transition: opacity var(--transition);
+        }
+        .read-more:hover { opacity: 0.6; }
+
+        /* ══════════════════════════════════════════════════════
+           CONTENT LAYOUT — ARTICLES + SIDEBAR
+        ══════════════════════════════════════════════════════ */
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1fr 300px;
+            gap: 64px;
+            margin-bottom: 80px;
+        }
+
+        /* ── Section heading ── */
+        .section-heading {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            margin-bottom: 32px;
+            padding-bottom: 14px;
+            border-bottom: 1px solid var(--gray-200);
+        }
+
+        .section-heading h2 {
+            font-family: var(--serif);
+            font-size: 1.6rem;
+            font-weight: 300;
+            letter-spacing: -0.01em;
+        }
+
+        .section-heading a {
+            font-size: 0.72rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--gray-600);
+            border-bottom: 1px solid var(--gray-400);
+            padding-bottom: 1px;
+            transition: color var(--transition);
+        }
+        .section-heading a:hover { color: var(--black); }
+
+        /* ══════════════════════════════════════════════════════
+           ARTICLE CARDS
+        ══════════════════════════════════════════════════════ */
+        /* Blog articles list */
+        .articles-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+        }
+
+        /* Individual blog post article */
+        article {
+            display: grid;
+            grid-template-columns: 120px 1fr;
+            gap: 24px;
+            padding: 28px 0;
+            border-bottom: 1px solid var(--gray-200);
+            transition: background var(--transition);
+        }
+
+        article:first-child { padding-top: 0; }
+
+        .article-thumb {
+            height: 90px;
+            background: var(--gray-100);
+            border-radius: 2px;
+            overflow: hidden;
+            position: relative;
+            flex-shrink: 0;
+        }
+
+        /* Placeholder color per article */
+        .article-thumb.blue::before  { content:''; position:absolute; inset:0; background: linear-gradient(135deg,#c9d6e3,#7a9bb0); }
+        .article-thumb.green::before { content:''; position:absolute; inset:0; background: linear-gradient(135deg,#c9dfc9,#7aaa7a); }
+        .article-thumb.warm::before  { content:''; position:absolute; inset:0; background: linear-gradient(135deg,#e3d6c9,#b09a7a); }
+
+        .article-body { display: flex; flex-direction: column; }
+
+        .article-meta-top {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 8px;
+        }
+
+        /* Article heading */
+        article h2 {
+            font-family: var(--serif);
+            font-size: 1.2rem;
+            font-weight: 400;
+            line-height: 1.35;
+            margin-bottom: 8px;
+            color: var(--black);
+            transition: color var(--transition);
+        }
+
+        article:hover h2 { color: var(--accent); }
+
+        article p {
+            font-size: 0.85rem;
+            color: var(--gray-600);
+            line-height: 1.65;
+            margin-bottom: 12px;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .article-footer {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: auto;
+        }
+
+        .article-footer time { font-size: 0.72rem; }
+
+        /* ── Blockquote ── */
+        blockquote {
+            margin: 8px 0 20px;
+            padding: 16px 20px;
+            border-left: 2px solid var(--accent);
+            background: var(--accent-lt);
+            border-radius: 0 2px 2px 0;
+        }
+
+        blockquote p {
+            font-family: var(--serif);
+            font-size: 1rem;
+            font-style: italic;
+            color: var(--accent);
+            line-height: 1.6;
+            margin: 0;
+            -webkit-line-clamp: unset;
+        }
+
+        blockquote footer {
+            font-size: 0.75rem;
+            color: var(--gray-600);
+            margin-top: 6px;
+        }
+
+        /* ══════════════════════════════════════════════════════
+           SIDEBAR
+        ══════════════════════════════════════════════════════ */
+        /* Sidebar aside content */
+        aside { position: sticky; top: 80px; align-self: start; }
+
+        .sidebar-section {
+            margin-bottom: 40px;
+        }
+
+        .sidebar-section h3 {
+            font-family: var(--serif);
+            font-size: 1.05rem;
+            font-weight: 400;
+            letter-spacing: 0.01em;
+            margin-bottom: 18px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--gray-200);
+        }
+
+        /* About widget */
+        .about-widget {
+            text-align: center;
+            padding: 24px;
+            background: var(--gray-100);
+            border-radius: 2px;
+        }
+
+        .about-avatar {
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            background: var(--accent);
+            color: var(--white);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--serif);
+            font-size: 1.4rem;
+            font-weight: 300;
+            margin: 0 auto 14px;
+        }
+
+        .about-widget strong {
+            display: block;
+            font-weight: 500;
+            font-size: 0.9rem;
+            margin-bottom: 6px;
+        }
+
+        .about-widget p {
+            font-size: 0.8rem;
+            color: var(--gray-600);
+            line-height: 1.65;
+        }
+
+        .about-widget p em { font-style: italic; }
+
+        /* Categories list */
+        .categories li {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px solid var(--gray-200);
+        }
+
+        .categories li:last-child { border-bottom: none; }
+
+        .categories li a {
+            font-size: 0.82rem;
+            color: var(--gray-600);
+            transition: color var(--transition);
+        }
+
+        .categories li a:hover { color: var(--black); }
+
+        .cat-count {
+            font-size: 0.72rem;
+            color: var(--gray-400);
+            background: var(--gray-100);
+            padding: 2px 8px;
+            border-radius: 10px;
+        }
+
+        /* Recent posts list */
+        .recent-posts li {
+            padding: 10px 0;
+            border-bottom: 1px solid var(--gray-200);
+        }
+
+        .recent-posts li:last-child { border-bottom: none; }
+
+        .recent-posts a {
+            font-size: 0.82rem;
+            color: var(--gray-600);
+            line-height: 1.5;
+            transition: color var(--transition);
+            display: block;
+        }
+
+        .recent-posts a:hover { color: var(--black); }
+
+        .recent-posts time { display: block; margin-top: 3px; }
+
+        /* ══════════════════════════════════════════════════════
+           QUOTE STRIP
+        ══════════════════════════════════════════════════════ */
+        .quote-strip {
+            border-top: 1px solid var(--gray-200);
+            border-bottom: 1px solid var(--gray-200);
+            padding: 40px 0;
+            margin: 0 0 64px;
+            text-align: center;
+        }
+
+        .quote-strip blockquote {
+            background: none;
+            border: none;
+            padding: 0;
+            border-radius: 0;
+            max-width: 680px;
+            margin: 0 auto;
+        }
+
+        .quote-strip blockquote p {
+            font-family: var(--serif);
+            font-size: 1.6rem;
+            font-style: italic;
+            font-weight: 300;
+            color: var(--black);
+            line-height: 1.5;
+            letter-spacing: -0.01em;
+            margin: 0 0 12px;
+            -webkit-line-clamp: unset;
+        }
+
+        .quote-strip blockquote footer {
+            font-size: 0.75rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--gray-600);
+        }
+
+        /* ══════════════════════════════════════════════════════
+           FOOTER
+        ══════════════════════════════════════════════════════ */
+        /* Site footer */
+        footer {
+            background: var(--black);
+            color: var(--gray-400);
+        }
+
+        .footer-inner {
+            max-width: var(--max);
+            margin: 0 auto;
+            padding: 48px 40px;
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 48px;
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+        }
+
+        .footer-brand .nav-logo {
+            color: var(--white);
+            display: block;
+            margin-bottom: 14px;
+            font-size: 1.4rem;
+        }
+
+        .footer-brand p {
+            font-size: 0.8rem;
+            line-height: 1.7;
+            color: var(--gray-600);
+        }
+
+        .footer-col h4 {
+            font-size: 0.7rem;
+            font-weight: 500;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--white);
+            margin-bottom: 16px;
+        }
+
+        .footer-col ul { display: flex; flex-direction: column; gap: 10px; }
+
+        .footer-col li a {
+            font-size: 0.82rem;
+            color: var(--gray-600);
+            transition: color var(--transition);
+        }
+
+        .footer-col li a:hover { color: var(--white); }
+
+        .footer-bottom {
+            max-width: var(--max);
+            margin: 0 auto;
+            padding: 20px 40px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .footer-bottom p {
+            font-size: 0.75rem;
+            color: var(--gray-600);
+        }
+
+        .footer-bottom a {
+            font-size: 0.75rem;
+            color: var(--gray-600);
+            transition: color var(--transition);
+        }
+
+        .footer-bottom a:hover { color: var(--white); }
+
+        /* ══════════════════════════════════════════════════════
+           RESPONSIVE
+        ══════════════════════════════════════════════════════ */
+        @media (max-width: 900px) {
+            .hero { grid-template-columns: 1fr; min-height: auto; }
+            .hero-image { min-height: 260px; }
+            .hero-content { padding: 36px 24px; }
+            .hero-content h1 { font-size: 2rem; }
+            .content-grid { grid-template-columns: 1fr; gap: 48px; }
+            aside { position: static; }
+            .footer-inner { grid-template-columns: 1fr; gap: 32px; }
+            nav, main, .footer-inner, .footer-bottom { padding-left: 24px; padding-right: 24px; }
+        }
+
+        @media (max-width: 600px) {
+            article { grid-template-columns: 1fr; }
+            .article-thumb { height: 180px; }
+            .nav-links { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ══════════════════════════════════════════════════════
+         HEADER — Main site header
+    ══════════════════════════════════════════════════════ -->
+    <header>
+        <!-- Main navigation menu -->
+        <nav aria-label="Main navigation">
+            <a href="#" class="nav-logo">My<span>Blog</span></a>
+
+            <ul class="nav-links">
+                <li><a href="#home" class="active">Home</a></li>
+                <li><a href="#articles">Articles</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+
+            <button class="nav-search" aria-label="Search articles">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <circle cx="11" cy="11" r="7"></circle>
+                    <line x1="16.5" y1="16.5" x2="22" y2="22"></line>
+                </svg>
+            </button>
+        </nav>
+    </header>
+
+    <!-- ══════════════════════════════════════════════════════
+         MAIN CONTENT AREA
+    ══════════════════════════════════════════════════════ -->
+    <main>
+
+        <!-- ── HERO — Featured article ───────────────────────── -->
+        <section id="home" class="hero" aria-label="Featured article">
+            <!-- Hero image -->
+            <div class="hero-image">
+                <img src="images/1.jpeg"
+                     alt="Nissan Skyline GT-R parked on a mountain road at night"
+                     loading="eager">
+            </div>
+
+            <!-- Hero article content -->
+            <div class="hero-content">
+                <span class="tag fade-up">JDM Culture</span>
+
+                <h1 class="fade-up delay-1">
+                    The legend of the <em>Nissan Skyline</em> GT-R
+                </h1>
+
+                <p class="fade-up delay-2">
+                    How the Nissan Skyline GT-R became an icon of Japanese automotive engineering —
+                    and why it continues to inspire car enthusiasts around the world.
+                </p>
+
+                <!-- Featured blockquote -->
+                <blockquote class="fade-up delay-3">
+                    <p>"It's not just a car. It's a religion."</p>
+                    <footer>— Anonymous JDM Enthusiast</footer>
+                </blockquote>
+
+                <!-- Article metadata -->
+                <div class="hero-meta fade-up delay-4">
+                    <div class="avatar-initials" aria-hidden="true">SK</div>
+                    <div class="hero-meta-text">
+                        <span>Sky</span>
+                        <time datetime="2025-05-19">19 May 2025</time>
+                    </div>
+                    <a href="#" class="read-more" aria-label="Read full article: The future of minimalist web design">
+                        Read article →
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ── CONTENT GRID — Articles + Sidebar ─────────────── -->
+        <div class="content-grid">
+
+            <!-- ── ARTICLES SECTION ── -->
+            <section id="articles" aria-label="Latest articles">
+                <div class="section-heading">
+                    <h2>Latest Articles</h2>
+                    <a href="#" aria-label="View all articles">View all →</a>
+                </div>
+
+                <!-- Blog posts list -->
+                <div class="articles-list">
+
+                    <!-- Article 1 -->
+                    <article>
+                        <!-- Thumbnail image -->
+                        <div class="article-thumb ">
+
+                        <img src="images/2.jpeg" alt="Illustration for semantic HTML article">
+</div>
+
+                        <div class="article-body">
+                            <div class="article-meta-top">
+                                <span class="tag">Skyline</span>
+                                <time datetime="2025-05-12">12 May 2025</time>
+                            </div>
+
+                            <!-- Article heading -->
+                            <h2>
+                                <a href="#" aria-label="Read: R32 vs R33 vs R34 — Which Skyline is King?">
+                                    R32 vs R33 vs R34 — Which Skyline is King?
+                                </a>
+                            </h2>
+
+                            <p>
+                                Three generations, one bloodline. We break down the differences between 
+                                the R32, R33, and R34 Skyline GT-R — from ATTESA AWD to the legendary 
+                                RB26DETT engine that powered them all.
+                            </p>
+
+                            <div class="article-footer">
+                                <div class="avatar-initials" style="width:28px;height:28px;font-size:0.6rem;" aria-hidden="true">SK</div>
+                                <span style="font-size:0.78rem;color:var(--gray-600);">SKY</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Article 2 -->
+                    <article>
+                        <div class="article-thumb">
+
+                        <img src="images/3.jpeg" alt="Illustration for Legends article"></div>
+
+                        <div class="article-body">
+                            <div class="article-meta-top">
+                                <span class="tag">Legends</span>
+                                <time datetime="2025-05-05">5 May 2025</time>
+                            </div>
+
+                            <h2>
+                                <a href="#" aria-label="Read: Toyota Supra vs Mazda RX-7 — The Ultimate JDM Battle">
+                                    Toyota Supra vs Mazda RX-7 — The Ultimate JDM Battle
+                                </a>
+                            </h2>
+
+                            <p>
+                                2JZ vs 13B rotary — two iconic engines, two completely different philosophies. 
+                                We compare Japan's most legendary sports cars and decide which one 
+                                truly deserves the crown.
+                            </p>
+
+                            <div class="article-footer">
+                                <div class="avatar-initials" style="width:28px;height:28px;font-size:0.6rem;" aria-hidden="true">SK</div>
+                                <span style="font-size:0.78rem;color:var(--gray-600);">SKY</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Article 3 -->
+                    <article>
+                        <div class="article-thumb">
+
+                        <img src="images/4.jpeg" alt="Illustration for Modify layout article"></div>
+
+                        <div class="article-body">
+                            <div class="article-meta-top">
+                                <span class="tag">Modify</span>
+                                <time datetime="2025-04-28">28 Apr 2025</time>
+                            </div>
+
+                            <h2>
+                                <a href="#" aria-label="Read: Beginner's Guide to JDM Modification">
+                                    Beginner's Guide to JDM <em>Modification</em>
+                                </a>
+                            </h2>
+
+                            <p>
+                                Coilovers, body kits, exhaust systems — where do you even start? 
+                                This beginner-friendly guide walks you through the most popular 
+                                JDM mods without breaking the bank.
+                            </p>
+
+                            <div class="article-footer">
+                                <div class="avatar-initials" style="width:28px;height:28px;font-size:0.6rem;" aria-hidden="true">WM</div>
+                                <span style="font-size:0.78rem;color:var(--gray-600);">Wei Ming</span>
+                            </div>
+                        </div>
+                    </article>
+
+                </div><!-- /articles-list -->
+            </section>
+
+            <!-- ── SIDEBAR ── -->
+            <aside aria-label="Sidebar">
+
+                <!-- About section -->
+                <section id="about" class="sidebar-section" aria-labelledby="about-heading">
+                    <h3 id="about-heading">About</h3>
+                    <div class="about-widget">
+                        <div class="about-avatar" aria-hidden="true">SK</div>
+                        <strong>SKY</strong>
+                        <p>
+                           JDM enthusiast &amp; <em>writer</em> sharing everything about 
+                             Japanese car culture, from Skylines to street racing history.
+                        </p>
+                    </div>
+                </section>
+
+                <!-- Categories section -->
+                <section class="sidebar-section" aria-labelledby="categories-heading">
+                    <h3 id="categories-heading">Categories</h3>
+                    <ul class="categories">
+                        <li>
+                            <a href="#" aria-label="Browse Skyline articles">Skyline</a>
+                            <span class="cat-count">8</span>
+                        </li>
+                        <li>
+                            <a href="#" aria-label="Browse Legends articles">Legends</a>
+                            <span class="cat-count">5</span>
+                        </li>
+                        <li>
+                            <a href="#" aria-label="Browse Modify articles">Modify</a>
+                            <span class="cat-count">6</span>
+                        </li>
+                        <li>
+                            <a href="#" aria-label="Browse Track articles">Track</a>
+                            <span class="cat-count">3</span>
+                        </li>
+                        <li>
+                            <a href="#" aria-label="Browse History articles">History</a>
+                            <span class="cat-count">4</span>
+                        </li>
+                    </ul>
+                </section>
+
+                <!-- Recent posts section -->
+                <section class="sidebar-section" aria-labelledby="recent-heading">
+                    <h3 id="recent-heading">Recent Posts</h3>
+                    <ul class="recent-posts">
+                        <li>
+                            <a href="#" aria-label="Read: R32 vs R33 vs R34 — Which Skyline is King?">
+                                R32 vs R33 vs R34 — Which Skyline is King?
+                            </a>
+                            <time datetime="2025-05-12">12 May 2025</time>
+                        </li>
+                        <li>
+                            <a href="#" aria-label="Read: Toyota Supra vs Mazda RX-7 — The Ultimate JDM Battle">
+                                Toyota Supra vs Mazda RX-7 — The Ultimate JDM Battle
+                            </a>
+                            <time datetime="2025-05-05">5 May 2025</time>
+                        </li>
+                        <li>
+                            <a href="#" aria-label="Read: Beginner's Guide to JDM Modification">
+                                Beginner's Guide to JDM Modification
+                            </a>
+                            <time datetime="2025-04-28">28 Apr 2025</time>
+                        </li>
+                    </ul>
+                </section>
+
+            </aside><!-- /aside -->
+
+        </div><!-- /content-grid -->
+
+        <!-- ── QUOTE STRIP ──────────────────────────────────── -->
+        <div class="quote-strip">
+            <blockquote>
+                <p>"In Japan, every car tells a story. The Skyline screams it."</p>
+                <footer>— JDM LIVE</footer>
+            </blockquote>
+        </div>
+
+    </main><!-- /main -->
+
+    <!-- ══════════════════════════════════════════════════════
+         FOOTER — Site footer
+    ══════════════════════════════════════════════════════ -->
+    <footer id="contact">
+        <div class="footer-inner">
+
+            <!-- Brand column -->
+            <div class="footer-brand">
+                <a href="#home" class="nav-logo">My<span style="color:var(--gray-400)">Blog</span></a>
+                <p>
+                   Your number one source for JDM car culture, modification guides, 
+                    and everything Skyline. Built for enthusiasts, by enthusiasts.
+                </p>
+            </div>
+
+            <!-- Navigation links -->
+            <div class="footer-col">
+                <h4>Navigation</h4>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#articles">Articles</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </div>
+
+            <!-- Contact / links -->
+            <div class="footer-col">
+                <h4>Connect</h4>
+                <ul>
+                    <li><a href="#">GitHub</a></li>
+                    <li><a href="#">LinkedIn</a></li>
+                    <li><a href="#">RSS Feed</a></li>
+                    <li><a href="#">Email me</a></li>
+                </ul>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            <p>2025 JDM LIVE. All rights reserved.</p>
+            <a href="#">Privacy Policy</a>
+        </div>
+    </footer>
+
+</body>
+</html>
